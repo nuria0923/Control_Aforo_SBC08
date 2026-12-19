@@ -129,27 +129,31 @@ Flujo coordinado entre los tres carriles:
 
 ## 7. Casos de uso y vídeos demostrativos ?
 
-**🎬 [Vídeo general del proyecto](URL_DEL_VIDEO)**
+**🎬 [Vídeo general del proyecto](https://upm365.sharepoint.com/:v:/s/SBC26M08/IQC6ixCVFKDvQrywLNouXGDVAU9O-y82jJA4nZQCQzPVyYU?e=fsk0bI)**
 
 | ID | Caso de uso | Acción del usuario o evento | Resultado esperado | Vídeo (MM:SS) | Evidencia visual |
 | --- | --- | --- | --- | :---: | --- |
-| CU-01 | Conteo validado con Edge AI | Pasar una persona `A→B` (o `B→A`) | Se encola, la IA confirma `PERSONA`, actualiza `aforo`, OLED y ThingsBoard | [MM:SS] | [Sí / Parcial / No] |
-| CU-02 | Filtrado de ruido | Mover un objeto o sombra por las zonas | La IA clasifica `RUIDO`; no altera el aforo y suma a `filtrados` | [MM:SS] | [Sí / Parcial / No] |
-| CU-03 | Alerta de aforo máximo | Superar `aforo_max` (por defecto 5) | 2 pitidos, OLED parpadea `AFORO EXCEDIDO` y ThingsBoard recibe aviso | [MM:SS] | [Sí / Parcial / No] |
-| CU-04 | Cierre seguro | Enviar RPC `setPuerta: true` con gente o pendientes | Se rechaza, suena `BUZ_AVISO` y se envía motivo; con sala vacía se cierra | [MM:SS] | [Sí / Parcial / No] |
-| CU-05 | Emergencia local | Tocar IQS333 o pulsar `GPIO14` | Abre la puerta al instante, pitido largo, aviso en ThingsBoard | [MM:SS] | [Sí / Parcial / No] |
-| CU-06 | *Deep sleep* y despertar | Esperar 15 s con puerta cerrada y aforo 0 | Apaga OLED y duerme; despierta cada 30 s (ventana 12 s) o por pulsador EXT0 | [MM:SS] | [Sí / Parcial / No] |
-
-
+| CU-01 | Conteo validado con Edge AI | Pasar una persona `A→B` (o `B→A`) | Se encola, la IA confirma `PERSONA`, actualiza `aforo`, OLED y ThingsBoard | [00:20]-[00:50] | [Sí] |
+| CU-02 | Entrada y salida seguidas |Pasar 2 personas seguidas `A→B` (o `B→A`)| Se encola dos personas, la IA confirma `PERSONA`, actualiza `aforo`, OLED y ThingsBoard | [00:52]-[1:07] | [Sí] |
+| CU-03 | Filtrado de ruido | Mover un objeto por las zonas | La IA clasifica `RUIDO`; no altera el aforo y suma a `filtrados` | [1:08]-[1:35] | [Sí] |
+| CU-04 | Cierre con aforo=0 | Enviar RPC `setPuerta: true` con aforo=0 | Cierra la puerta con éxito | [2:01]-[2:04] | [Sí] |
+| CU-05 | Alerta de aforo máximo | Superar `aforo_max` (por defecto 5) | 2 pitidos, OLED parpadea `AFORO EXCEDIDO` y ThingsBoard recibe aviso | [2:04]-[2:34] | [Sí] |
+| CU-06 | Cierre seguro | Enviar RPC `setPuerta: true` con gente o pendientes | Se rechaza, suena `BUZ_AVISO` y se envía motivo; con sala vacía se cierra | [2:35]-[2:40] | [Sí] |
+| CU-07 | Limpiae emergencia | Tocar IQS333 y dejar la sala vacía después | Desaparece el mensaje `EMERGENCIA` en la OLED | [2:46]-[3:10] | [Sí] |
+| CU-08 | *Deep sleep* y despertar | Esperar 15 s con puerta cerrada y aforo 0 | Apaga OLED y duerme; despierta cada 30 s (ventana 12 s) o por pulsador EXT0 | [3:12]-[3:21] | [Sí] |
+| CU-09 | despertar del *Deep sleep* | Tocar el pulsador | despierta por pulsador EXT0 | [3:23]-[3:34] | [Sí] |
+| CU-10 | LED manual | Enviar RPC `setLed: true` | Enciende el LED | [3:55]-[4:00] | [Sí] |
+| CU-11 | LED automático | Enviar RPC `setLedAuto: true` | Enciende LED si hay oscuridad;si no, lo apaga | [4:01]-[4:17] | [Sí] |
+| CU-12 | Conflicto LED manual/automático | Enviar RPC `setLed: true` y Enviar RPC `setLedAuto: true`| Obedece al RPC del comando LED manual | [4:18]-[4:25] | [Sí] |
 ## 8. EVIDENCIAS sobre implementación de los retos de la asignatura
 
 **Sí** significa que la funcionalidad se describe como implementada; **No*** indica que no consta su implementación; **Parcial*** indica que solo está preparada la base.
 
 | Funcionalidad | ¿Implementado? | Descripción / evidencia |
 | --- | :---: | --- |
-| Sensores | Sí | Cámara `ESP-EYE` (`160×120` gris), LDR (`ADC1_CH4`), touchpad `IQS333` (I²C) y pulsador de emergencia (`GPIO14`) (CU-01, CU-02, CU-06, CU-08) |
-| Actuadores | Sí | Servo SG90 (puerta), LED blanco, zumbador y pantalla OLED `SSD1315` (`128×64`) (CU-04, CU-05, CU-06, CU-08) |
-| Plataforma IoT | Sí | ThingsBoard Cloud (`eu.thingsboard.cloud:1883`) mediante MQTT QoS 1 (CU-02, CU-05, CU-09) |
+| Sensores | Sí | Cámara `ESP-EYE` (`160×120` gris), LDR (`ADC1_CH4`), touchpad `IQS333` (I²C) y pulsador de emergencia (`GPIO14`) |
+| Actuadores | Sí | Servo SG90 (puerta), LED blanco, zumbador y pantalla OLED `SSD1315` (`128×64`)  |
+| Plataforma IoT | Sí | ThingsBoard Cloud (`eu.thingsboard.cloud:1883`) mediante MQTT QoS 1 (CU-01, |
 | ↳ Paneles de monitorización de datos | Sí | 12 claves de telemetría + avisos de texto (sin imágenes) |
 | ↳ Alarmas y reglas | Sí | `aforo_excedido`, `emergencia`, `contador_ok` y avisos de cierre rechazado |
 | Punto de acceso para configurar Wi-Fi y/u otros parámetros | Sí | Portal AP de respaldo `AFORO_CONTROL_8` (`192.168.4.1`) tras 10 reintentos fallidos (no persistente en NVS) |
@@ -157,19 +161,19 @@ Flujo coordinado entre los tres carriles:
 | Telegram bidireccional | No* | No consta en el firmware analizado |
 | Bluetooth | No* | No se utiliza; el enlace entre placas es **ESP-NOW** |
 | Actualización remota de firmware (OTA) | No* | `control_esp32` reserva particiones `ota_0`/`ota_1`, sin lógica OTA activa |
-| Estrategias de ahorro de consumo | Sí | *Deep sleep* (timer `30 s`, ventana despierta `12 s`, despertar `EXT0` en `GPIO14`), retención de pines y OLED apagada (CU-07) |
+| Estrategias de ahorro de consumo | Sí | *Deep sleep* (timer `30 s`, ventana despierta `12 s`, despertar `EXT0` en `GPIO14`), retención de pines y OLED apagada |
 
-### 8.0. Trazabilidad de los retos en el código fuente ? 
+### 8.0. Trazabilidad de los retos en el código fuente  
 
 | Funcionalidad | Implementación documentada | Evidencia |
 | --- | --- | --- |
 | Sensores, visión clásica y cola IA | [`contador_eye/main/main.c`](contador_eye/main/main.c) | CU-01, CU-02, CU-03 |
-| Inferencia Edge AI (`MobileNetV2` int8) | [`contador_eye/components/edge_ai/ai_verify.cpp`](contador_eye/components/edge_ai/ai_verify.cpp) | CU-02, CU-03 |
-| Enlace entre placas ESP-NOW | `link.c` / `link.h` (idénticos en ambas placas) | CU-01, CU-02 |
-| Control de puerta, emergencia, LDR y *deep sleep* | [`control_esp32/main/main.c`](control_esp32/main/main.c), [`control_esp32/main/pines.h`](control_esp32/main/pines.h) | CU-04, CU-05, CU-06, CU-07, CU-08 |
-| Touchpad capacitivo IQS333 | [`control_esp32/main/iqs333.c`](control_esp32/main/iqs333.c) | CU-06 |
-| Pantalla OLED SSD1315 (páginas sucias) | [`control_esp32/main/oled.c`](control_esp32/main/oled.c) | CU-01, CU-04, CU-05 |
-| Access Point, Wi-Fi, MQTT y RPC ThingsBoard | [`control_esp32/main/tb.c`](control_esp32/main/tb.c) | CU-05, CU-09 |
+| Inferencia Edge AI (`MobileNetV2` int8) | [`contador_eye/components/edge_ai/ai_verify.cpp`](contador_eye/components/edge_ai/ai_verify.cpp) | CU-01, CU-02, CU-03 |
+| Enlace entre placas ESP-NOW | `link.c` / `link.h` (idénticos en ambas placas) | CU-01, CU-02, CU-04, CU-05 |
+| Control de puerta, emergencia, LDR y *deep sleep* | [`control_esp32/main/main.c`](control_esp32/main/main.c), [`control_esp32/main/pines.h`](control_esp32/main/pines.h) | CU-04, CU-05, CU-06, CU-07, CU-08, CU-09, CU-10, CU-11, CU-12|
+| Touchpad capacitivo IQS333 | [`control_esp32/main/iqs333.c`](control_esp32/main/iqs333.c) | CU-07 |
+| Pantalla OLED SSD1315 (páginas sucias) | [`control_esp32/main/oled.c`](control_esp32/main/oled.c) | CU-01, CU-02, CU-04, CU-05, CU-07, CU-08|
+| Access Point, Wi-Fi, MQTT y RPC ThingsBoard | [`control_esp32/main/tb.c`](control_esp32/main/tb.c) | CU-04, CU-05, CU-06, CU-10, CU-11, CU-12 |
 
 
 ### 8.1. Plataforma IoT: paneles, telemetría y RPC
