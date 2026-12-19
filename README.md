@@ -36,7 +36,7 @@ Desarrollar un sistema de control de aforo para una sala con una puerta utilizan
 | --- | --- | --- | ---: | --- | --- |
 | ESP-EYE | Espressif | — | 1 | Placa 1: captura de cámara, visión clásica e inferencia Edge AI | [Inventario SBC] |
 | ESP32 (placa de desarrollo con pines) | Espressif / Genérico | — | 1 | Placa 2: control de puerta, periféricos, MQTT y ThingsBoard | [Inventario SBC] |
-| Servo SG90 | TowerPro* | — | 1 | Actuador de puerta / cerrojo de demostración (5 V) | [Proveedor / Inventario SBC] |
+| Servo SG90 | TowerPro* | — | 1 | Actuador de puerta / cerrojo de demostración (5 V) | [Inventario SBC] |
 | Pantalla OLED 128×64 (`SSD1315`, GME12864-77) | Genérico | — | 1 | Visualización de aforo, barra y estado (I²C) | [Inventario SBC] |
 | Touchpad capacitivo `IQS333` | Azoteq | IQS333 | 1 | Activación manual de emergencia (I²C + RDY) | [Inventario SBC] |
 | Fotorresistencia (LDR) + resistencia 10 kΩ | Genérico | — | 1 | Detección de luz ambiente (ADC) | [Inventario SBC] |
