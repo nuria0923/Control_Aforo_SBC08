@@ -184,7 +184,7 @@ Flujo coordinado entre los tres carriles:
 ### 8.2. Visor web de calibración (`ENABLE_WEB_PREVIEW`)
 ![Visor web de calibración](docs/img/visor.jpg)
 
-`contador_eye/main/main.c` incluye un visor local (`/`, `/capture`, `/status`, `/reset_bg`) para alinear las zonas `A` y `B` en la LAN (`160×120` en escala de grises, sin almacenamiento). Para defender *cero transmisión de vídeo* en producción/defensa, debe fijarse `#define ENABLE_WEB_PREVIEW 0`.
+`contador_eye/main/main.c` incluye un visor local (`/`, `/capture`, `/status`, `/reset_bg`) para alinear las zonas `A` y `B` en la LAN (`160×120` en escala de grises, sin almacenamiento). 
 
 
 ### 8.3. Política de ahorro energético
