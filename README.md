@@ -34,15 +34,15 @@ Desarrollar un sistema de control de aforo para una sala con una puerta utilizan
 
 | Componente / modelo | Fabricante | Ref. fabricante | Cantidad | Función | Proveedor |
 | --- | --- | --- | ---: | --- | --- |
-| ESP-EYE | Espressif | — | 1 | Placa 1: captura de cámara, visión clásica e inferencia Edge AI | [Proveedor / Inventario SBC] |
-| ESP32 (placa de desarrollo con pines) | Espressif / Genérico | — | 1 | Placa 2: control de puerta, periféricos, MQTT y ThingsBoard | [Proveedor / Inventario SBC] |
+| ESP-EYE | Espressif | — | 1 | Placa 1: captura de cámara, visión clásica e inferencia Edge AI | [Inventario SBC] |
+| ESP32 (placa de desarrollo con pines) | Espressif / Genérico | — | 1 | Placa 2: control de puerta, periféricos, MQTT y ThingsBoard | [Inventario SBC] |
 | Servo SG90 | TowerPro* | — | 1 | Actuador de puerta / cerrojo de demostración (5 V) | [Proveedor / Inventario SBC] |
-| Pantalla OLED 128×64 (`SSD1315`, GME12864-77) | Genérico | — | 1 | Visualización de aforo, barra y estado (I²C) | [Proveedor / Inventario SBC] |
-| Touchpad capacitivo `IQS333` | Azoteq | IQS333 | 1 | Activación manual de emergencia (I²C + RDY) | [Proveedor / Inventario SBC] |
-| Fotorresistencia (LDR) + resistencia 10 kΩ | Genérico | — | 1 | Detección de luz ambiente (ADC) | [Proveedor / Inventario SBC] |
-| LED blanco + resistencia 100–220 Ω | Genérico | — | 1 | Iluminación automática / manual | [Proveedor / Inventario SBC] |
-| Zumbador | Genérico | — | 1 | Alertas acústicas (aviso, exceso de aforo, emergencia) | [Proveedor / Inventario SBC] |
-| Pulsador de emergencia | Genérico | — | 1 | Apertura de emergencia y despertar de *deep sleep* (EXT0) | [Proveedor / Inventario SBC] |
+| Pantalla OLED 128×64 (`SSD1315`, GME12864-77) | Genérico | — | 1 | Visualización de aforo, barra y estado (I²C) | [Inventario SBC] |
+| Touchpad capacitivo `IQS333` | Azoteq | IQS333 | 1 | Activación manual de emergencia (I²C + RDY) | [Inventario SBC] |
+| Fotorresistencia (LDR) + resistencia 10 kΩ | Genérico | — | 1 | Detección de luz ambiente (ADC) | [Inventario SBC] |
+| LED blanco + resistencia 100–220 Ω | Genérico | — | 1 | Iluminación automática / manual | [Inventario SBC] |
+| Zumbador | Genérico | — | 1 | Alertas acústicas (aviso, exceso de aforo, emergencia) | [Inventario SBC] |
+| Pulsador de emergencia | Genérico | — | 1 | Apertura de emergencia y despertar de *deep sleep* (EXT0) | [Inventario SBC] |
 
 ## 5. Arquitectura del sistema
 
@@ -208,9 +208,9 @@ Con la puerta cerrada, `aforo == 0`, `pendientes == 0` y sin emergencia (pasados
 
 | Componente | Cantidad | Origen | Coste unitario real (€) | Importe pagado (€) | Reposición estimada (€) |
 | --- | ---: | --- | ---: | ---: | ---: |
-| ESP-EYE | 1 | [Inventario SBC] | ND | ND | ND |
-| ESP32 (placa de desarrollo) | 1 | [Inventario SBC] | ND | ND | ND |
-| Servo SG90 + OLED + IQS333 + LDR/LED/Zumbador/Pulsador | 1 lote | [Inventario SBC] | ND | ND | ND |
+| ESP-EYE | 1 | [SBC] | ND | ND | ND |
+| ESP32 (placa de desarrollo) | 1 | [SBC] | ND | ND | ND |
+| Servo SG90 + OLED + IQS333 + LDR/LED/Zumbador/Pulsador | 1 | [SBC] | ND | ND | ND |
 | **Total** | | | | **ND** | **ND** |
 
 *ND = no disponible.*
