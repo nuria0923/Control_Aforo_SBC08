@@ -4,7 +4,7 @@
 ETSI Sistemas Informáticos · Universidad Politécnica de Madrid
 
 ## 1. Grupo: SBC08 
-**Espacio de trabajo:** (https://upm365.sharepoint.com/:f:/s/SBC26M08/IgAucDQ8h8UKTLcB6jGrmz9zAZ7rb3AqLWkzjNVDPx4K1bs?e=ifIlLX)
+**Espacio de trabajo:** [Espacio de trabajo SharePoint](https://upm365.sharepoint.com/:f:/s/SBC26M08/IgAucDQ8h8UKTLcB6jGrmz9zAZ7rb3AqLWkzjNVDPx4K1bs?e=ifIlLX)
 
 | Miembro | Nombre y apellidos |
 | --- | --- |
@@ -24,10 +24,9 @@ Desarrollar un sistema de control de aforo para una sala con una puerta utilizan
 
 ## 3. Prototipo final
 
-![Montaje real del prototipo]
-(docs/img/prototipo1)
-(docs/img/prototipo2)
-(docs/img/prototipo3)
+![Montaje real del prototipo](docs/img/prototipo1.jpg)
+![Montaje real del prototipo 2](docs/img/prototipo2.jpg)
+![Montaje real del prototipo 3](docs/img/prototipo3.jpg)
 
 *[Incluir la fotografía que mejor ilustre el montaje con la ESP-EYE y la placa de control ESP32.]*
 
@@ -100,7 +99,7 @@ Flujo coordinado entre los tres carriles:
 
 ### 6.1. Circuito esquemático
 
-![Esquema de conexiones ESP32 y periféricos](docs/circuito_esquematico)
+![Esquema de conexiones ESP32 y periféricos](docs/circuito_esquematico.jpeg)
 
 ### 6.2. Pinout de conexiones
 
@@ -139,7 +138,7 @@ Flujo coordinado entre los tres carriles:
 | CU-03 | Alerta de aforo máximo | Superar `aforo_max` (por defecto 5) | 2 pitidos, OLED parpadea `AFORO EXCEDIDO` y ThingsBoard recibe aviso | [MM:SS] | [Sí / Parcial / No] |
 | CU-04 | Cierre seguro | Enviar RPC `setPuerta: true` con gente o pendientes | Se rechaza, suena `BUZ_AVISO` y se envía motivo; con sala vacía se cierra | [MM:SS] | [Sí / Parcial / No] |
 | CU-05 | Emergencia local | Tocar IQS333 o pulsar `GPIO14` | Abre la puerta al instante, pitido largo, aviso en ThingsBoard | [MM:SS] | [Sí / Parcial / No] |
-| CU-06 | *Deep sleep* y despertar | Esperar 15 s con puerta cerrada y aforo 0 | Apaga OLED y y duerme; despierta cada 30 s (ventana 12 s) o por pulsador EXT0 | [MM:SS] | [Sí / Parcial / No] |
+| CU-06 | *Deep sleep* y despertar | Esperar 15 s con puerta cerrada y aforo 0 | Apaga OLED y duerme; despierta cada 30 s (ventana 12 s) o por pulsador EXT0 | [MM:SS] | [Sí / Parcial / No] |
 
 
 ## 8. EVIDENCIAS sobre implementación de los retos de la asignatura
@@ -175,21 +174,20 @@ Flujo coordinado entre los tres carriles:
 
 ### 8.1. Plataforma IoT: paneles, telemetría y RPC
 
-![Panel de ThingsBoard] (docs/tb)
-
+![Panel de ThingsBoard](docs/tb.jpg)
 
 - **Broker:** `eu.thingsboard.cloud:1883` (MQTT sin TLS, QoS 1, latido cada `10 s` + envío por cambio).
 - **Telemetría (12 claves + avisos):** `aforo`, `entradas`, `salidas`, `aforo_max`, `ocupacion_pct`, `aforo_excedido`, `puerta_cerrada`, `led_on`, `led_auto`, `luz`, `contador_ok`, `emergencia` y `aviso`.
 - **Atributo compartido:** `aforo_max` (`1–1000`).
 - **RPC:** `setPuerta`, `getPuerta`, `setLed`, `getLed`, `setLedAuto`, `getLedAuto` y `resetAforo`.
 
-### 8.3. Visor web de calibración (`ENABLE_WEB_PREVIEW`)
-(docs/img/visor)
+### 8.2. Visor web de calibración (`ENABLE_WEB_PREVIEW`)
+![Visor web de calibración](docs/img/visor.png)
 
 `contador_eye/main/main.c` incluye un visor local (`/`, `/capture`, `/status`, `/reset_bg`) para alinear las zonas `A` y `B` en la LAN (`160×120` en escala de grises, sin almacenamiento). Para defender *cero transmisión de vídeo* en producción/defensa, debe fijarse `#define ENABLE_WEB_PREVIEW 0`.
 
 
-### 8.4. Política de ahorro energético
+### 8.3. Política de ahorro energético
 
 Con la puerta cerrada, `aforo == 0`, `pendientes == 0` y sin emergencia (pasados **15 s** desde el cierre y con `contador_ok`), `control_esp32` apaga la OLED, detiene los pulsos del servo, retiene los pines de salida (`gpio_hold_en`) y entra en **deep sleep**. Despierta cada **30 s** por temporizador (ventana de **12 s** para Wi-Fi, MQTT y RPC pendientes) o al instante mediante el pulsador de emergencia (`EXT0`, `GPIO14`, nivel 0).
 
