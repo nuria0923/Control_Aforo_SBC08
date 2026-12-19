@@ -127,7 +127,7 @@ Flujo coordinado entre los tres carriles:
 | `GPIO33` | Zumbador | Salida digital | Activo a nivel alto |
 | `GPIO14` | Pulsador emergencia | Entrada RTC | A GND con pull-up interno; despierta de *deep sleep* (EXT0, nivel 0) |
 
-## 7. Casos de uso y vídeos demostrativos ?
+## 7. Casos de uso y vídeos demostrativos 
 
 **🎬 [Vídeo general del proyecto](https://upm365.sharepoint.com/:v:/s/SBC26M08/IQBcd1EyRpxdQo-4-Z_VnqSEAeaEfIlciJP88spnEQutWRo?e=PP0wIs)**
 
@@ -163,7 +163,7 @@ Flujo coordinado entre los tres carriles:
 | Actualización remota de firmware (OTA) | No* | `control_esp32` reserva particiones `ota_0`/`ota_1`, sin lógica OTA activa |
 | Estrategias de ahorro de consumo | Sí | *Deep sleep* (timer `30 s`, ventana despierta `12 s`, despertar `EXT0` en `GPIO14`), retención de pines y OLED apagada |
 
-### 8.0. Trazabilidad de los retos en el código fuente  
+### 8.1. Trazabilidad de los retos en el código fuente  
 
 | Funcionalidad | Implementación documentada | Evidencia |
 | --- | --- | --- |
@@ -176,7 +176,7 @@ Flujo coordinado entre los tres carriles:
 | Access Point, Wi-Fi, MQTT y RPC ThingsBoard | [`control_esp32/main/tb.c`](control_esp32/main/tb.c) | CU-04, CU-05, CU-06, CU-10, CU-11, CU-12 |
 
 
-### 8.1. Plataforma IoT: paneles, telemetría y RPC
+### 8.2. Plataforma IoT: paneles, telemetría y RPC
 
 ![Panel de ThingsBoard](docs/tb.jpg)
 
@@ -185,13 +185,13 @@ Flujo coordinado entre los tres carriles:
 - **Atributo compartido:** `aforo_max` (`1–1000`).
 - **RPC:** `setPuerta`, `getPuerta`, `setLed`, `getLed`, `setLedAuto`, `getLedAuto` y `resetAforo`.
 
-### 8.2. Visor web de calibración (`ENABLE_WEB_PREVIEW`)
+### 8.3. Visor web de calibración (`ENABLE_WEB_PREVIEW`)
 ![Visor web de calibración](docs/img/visor.jpg)
 
 `contador_eye/main/main.c` incluye un visor local (`/`, `/capture`, `/status`, `/reset_bg`) para alinear las zonas `A` y `B` en la LAN (`160×120` en escala de grises, sin almacenamiento). 
 
 
-### 8.3. Política de ahorro energético
+### 8.4. Política de ahorro energético
 
 Con la puerta cerrada, `aforo == 0`, `pendientes == 0` y sin emergencia (pasados **15 s** desde el cierre y con `contador_ok`), `control_esp32` apaga la OLED, detiene los pulsos del servo, retiene los pines de salida (`gpio_hold_en`) y entra en **deep sleep**. Despierta cada **30 s** por temporizador (ventana de **12 s** para Wi-Fi, MQTT y RPC pendientes) o al instante mediante el pulsador de emergencia (`EXT0`, `GPIO14`, nivel 0).
 
