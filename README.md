@@ -129,22 +129,22 @@ Flujo coordinado entre los tres carriles:
 
 ## 7. Casos de uso y vídeos demostrativos 
 
-**🎬 [Vídeo general del proyecto](https://upm365.sharepoint.com/:v:/s/SBC26M08/IQBcd1EyRpxdQo-4-Z_VnqSEAeaEfIlciJP88spnEQutWRo?e=PP0wIs)**
+**🎬 [Vídeo general del proyecto](https://upm365.sharepoint.com/:v:/s/SBC26M08/IQBQ5R492xx8T4izJHAlg4EBAVN-OHfhfZWGCu3qAuNyOz0?e=YMQEOE)**
 
 | ID | Caso de uso | Acción del usuario o evento | Resultado esperado | Vídeo (MM:SS) | Evidencia visual |
 | --- | --- | --- | --- | :---: | --- |
-| CU-01 | Conteo validado con Edge AI | Pasar una persona `A→B` (o `B→A`) | Se encola, la IA confirma `PERSONA`, actualiza `aforo`, OLED y ThingsBoard | [00:20]-[00:50] | [Sí] |
-| CU-02 | Entrada y salida seguidas |Pasar 2 personas seguidas `A→B` (o `B→A`)| Se encola dos personas, la IA confirma `PERSONA`, actualiza `aforo`, OLED y ThingsBoard | [00:52]-[1:07] | [Sí] |
-| CU-03 | Filtrado de ruido | Mover un objeto por las zonas | La IA clasifica `RUIDO`; no altera el aforo y suma a `filtrados` | [1:08]-[1:35] | [Sí] |
-| CU-04 | Cierre con aforo=0 | Enviar RPC `setPuerta: true` con aforo=0 | Cierra la puerta con éxito | [2:01]-[2:04] | [Sí] |
-| CU-05 | Alerta de aforo máximo | Superar `aforo_max` (por defecto 5) | 2 pitidos, OLED parpadea `AFORO EXCEDIDO` y ThingsBoard recibe aviso | [2:04]-[2:34] | [Sí] |
-| CU-06 | Cierre seguro | Enviar RPC `setPuerta: true` con gente o pendientes | Se rechaza, suena `BUZ_AVISO` y se envía motivo; con sala vacía se cierra | [2:35]-[2:40] | [Sí] |
-| CU-07 | Limpiae emergencia | Tocar IQS333 y dejar la sala vacía después | Desaparece el mensaje `EMERGENCIA` en la OLED | [2:46]-[3:10] | [Sí] |
-| CU-08 | *Deep sleep* y despertar | Esperar 15 s con puerta cerrada y aforo 0 | Apaga OLED y duerme; despierta cada 30 s (ventana 12 s) o por pulsador EXT0 | [3:12]-[3:21] | [Sí] |
-| CU-09 | despertar del *Deep sleep* | Tocar el pulsador | despierta por pulsador EXT0 | [3:23]-[3:34] | [Sí] |
-| CU-10 | LED manual | Enviar RPC `setLed: true` | Enciende el LED | [3:55]-[4:00] | [Sí] |
-| CU-11 | LED automático | Enviar RPC `setLedAuto: true` | Enciende LED si hay oscuridad;si no, lo apaga | [4:01]-[4:17] | [Sí] |
-| CU-12 | Conflicto LED manual/automático | Enviar RPC `setLed: true` y Enviar RPC `setLedAuto: true`| Obedece al RPC del comando LED manual | [4:18]-[4:25] | [Sí] |
+| CU-01 | Conteo validado con Edge AI | Pasar una persona `A→B` (o `B→A`) | Se encola, la IA confirma `PERSONA`, actualiza `aforo`, OLED y ThingsBoard | [00:42]-[1:46] | [Sí] |
+| CU-02 | Entrada y salida seguidas |Pasar 2 personas seguidas `A→B` (o `B→A`)| Se encola dos personas, la IA confirma `PERSONA`, actualiza `aforo`, OLED y ThingsBoard | [1:50]-[2:02] | [Sí] |
+| CU-03 | Filtrado de ruido | Mover un objeto por las zonas | La IA clasifica `RUIDO`; no altera el aforo y suma a `filtrados` | [2:03]-[2:20] | [Sí] |
+| CU-04 | Cierre con aforo=0 | Enviar RPC `setPuerta: true` con aforo=0 | Cierra la puerta con éxito | [2:20]-[2:31] | [Sí] |
+| CU-05 | Alerta de aforo máximo | Superar `aforo_max` (por defecto 5) | 2 pitidos, OLED parpadea `AFORO EXCEDIDO` y ThingsBoard recibe aviso | [2:32]-[3:10] | [Sí] |
+| CU-06 | Cierre seguro | Enviar RPC `setPuerta: true` con gente o pendientes | Se rechaza, suena `BUZ_AVISO` y se envía motivo; con sala vacía se cierra | [3:11]-[3:20] | [Sí] |
+| CU-07 | Limpiae emergencia | Tocar IQS333 y dejar la sala vacía después | Desaparece el mensaje `EMERGENCIA` en la OLED | [3:21]-[3:47] | [Sí] |
+| CU-08 | *Deep sleep* y despertar | Esperar 15 s con puerta cerrada y aforo 0 | Apaga OLED y duerme; despierta cada 30 s (ventana 12 s) o por pulsador EXT0 | [3:48]-[3:56] | [Sí] |
+| CU-09 | despertar del *Deep sleep* | Tocar el pulsador | despierta por pulsador EXT0 | [3:57]-[4:12] | [Sí] |
+| CU-10 | LED manual | Enviar RPC `setLed: true` | Enciende el LED | [4:13]-[4:20] | [Sí] |
+| CU-11 | LED automático | Enviar RPC `setLedAuto: true` | Enciende LED si hay oscuridad;si no, lo apaga | [4:21]-[4:39] | [Sí] |
+| CU-12 | Conflicto LED manual/automático | Enviar RPC `setLed: true` y Enviar RPC `setLedAuto: true`| Obedece al RPC del comando LED manual | [4:40]-[4:45] | [Sí] |
 ## 8. EVIDENCIAS sobre implementación de los retos de la asignatura
 
 **Sí** significa que la funcionalidad se describe como implementada; **No*** indica que no consta su implementación; **Parcial*** indica que solo está preparada la base.
